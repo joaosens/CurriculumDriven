@@ -7,6 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatomic1 \
+    ca-certificates \
     fonts-liberation \
     fonts-dejavu-core \
     fontconfig \
@@ -20,7 +22,8 @@ COPY assets ./assets
 
 RUN pip install --upgrade pip && \
     pip install . && \
-    playwright install chromium --with-deps
+    playwright install chromium --with-deps && \
+    rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /app/output/pdfs
 
