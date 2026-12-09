@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: curriculum-driven
+    runtime: docker
+    plan: free
+    region: ohio
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SERPAPI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PIPELINE_TRIGGER_TOKEN
+        generateValue: true
+      - key: SCHEDULER_ENABLED
+        value: "true"
+      - key: SCHEDULER_HOUR
+        value: "8"
+      - key: SCHEDULER_MINUTE
+        value: "0"
+      - key: SCHEDULER_TIMEZONE
+        value: America/Sao_Paulo

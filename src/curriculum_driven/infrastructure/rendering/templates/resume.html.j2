@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ resume.name }} — {{ resume.family.value }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      font-family: "Inter", "Liberation Sans", "DejaVu Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #1e222a;
+      background: #f6f1ea;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 210mm;
+      height: 297mm;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Exact circular photo slot aligned inside the 3D ring on assets/background/1.png */
+    .photo-frame {
+      position: absolute;
+      left: 135.2mm;
+      top: 11.8mm;
+      width: 64.0mm;
+      height: 64.0mm;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 2;
+      background: #111318;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d6cfc5;
+      font-size: 9pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Header sits cleanly between top-left 2.5D icons (x<=43mm) and photo ring (x>=130mm) */
+    .header-block {
+      position: absolute;
+      left: 46mm;
+      top: 14mm;
+      width: 82mm;
+      z-index: 3;
+    }
+
+    .name {
+      font-size: 13.6pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.015em;
+      color: #181b22;
+      margin-bottom: 2.2mm;
+      white-space: nowrap;
+    }
+
+    .kicker {
+      font-size: 8.1pt;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.03em;
+      color: #4f463d;
+      margin-bottom: 2.4mm;
+    }
+
+    .headline {
+      font-size: 9.2pt;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #293241;
+      padding-left: 2.5mm;
+      border-left: 2px solid #8a7866;
+      margin-bottom: 3.2mm;
+    }
+
+    .contacts {
+      font-size: 7.7pt;
+      line-height: 1.45;
+      color: #3c424f;
+    }
+
+    .contacts a {
+      color: #25344b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-sep {
+      margin: 0 1.4mm;
+      color: #9a8d7e;
+    }
+
+    /* Main body spans full safe width starting below both top-left icons and header */
+    .main-content {
+      position: absolute;
+      left: 16mm;
+      right: 16mm;
+      top: 79mm;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5mm;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .section-title {
+      font-size: 8.8pt;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #3b332b;
+      padding-bottom: 1.1mm;
+      border-bottom: 1px solid rgba(115, 100, 84, 0.28);
+    }
+
+    .summary-text {
+      font-size: 8.8pt;
+      line-height: 1.44;
+      color: #232832;
+      text-align: left;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2mm 5mm;
+    }
+
+    .skill-group {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(130, 114, 96, 0.16);
+      border-radius: 2mm;
+      padding: 1.8mm 2.4mm;
+    }
+
+    .skill-category {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #1f242d;
+      margin-bottom: 0.7mm;
+    }
+
+    .skill-items {
+      font-size: 7.7pt;
+      line-height: 1.36;
+      color: #363c48;
+    }
+
+    .experiences-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3.4mm;
+    }
+
+    .exp-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 3mm;
+    }
+
+    .exp-role {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: #191d24;
+    }
+
+    .exp-context {
+      font-size: 7.9pt;
+      font-style: italic;
+      color: #5b5349;
+      white-space: nowrap;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9mm;
+      padding-left: 0.5mm;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 3.4mm;
+      font-size: 8.3pt;
+      line-height: 1.38;
+      color: #262b35;
+    }
+
+    .exp-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0.4mm;
+      top: 0;
+      color: #7c6b58;
+      font-weight: 700;
+    }
+
+    /* Bottom row keeps clear of bottom-right 2.5D icons (x>=150mm, y>=208mm) */
+    .bottom-safe-zone {
+      width: 132mm;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 5mm;
+    }
+
+    .edu-text, .lang-list {
+      font-size: 8.1pt;
+      line-height: 1.4;
+      color: #282d37;
+    }
+
+    .lang-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    {% if bg_data_uri %}
+      <img class="bg-layer" src="{{ bg_data_uri }}" alt="" />
+    {% endif %}
+
+    <div class="photo-frame">
+      {% if photo_data_uri %}
+        <img src="{{ photo_data_uri }}" alt="{{ resume.name }}" />
+      {% else %}
+        <div class="photo-placeholder">Foto</div>
+      {% endif %}
+    </div>
+
+    <header class="header-block">
+      <h1 class="name">{{ resume.name }}</h1>
+      <div class="kicker">{{ resume.kicker }}</div>
+      <div class="headline">{{ resume.headline }}</div>
+      <div class="contacts">
+        <div>{{ resume.location }}</div>
+        <div>{{ resume.email }} <span class="contact-sep">·</span> {{ resume.phone }}</div>
+        <div>
+          <a href="{{ resume.github_url }}">GitHub</a>
+          <span class="contact-sep">·</span>
+          <a href="{{ resume.linkedin_url }}">LinkedIn</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="section">
+        <h2 class="section-title">Perfil Profissional</h2>
+        <p class="summary-text">{{ resume.summary }}</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Competências Técnicas</h2>
+        <div class="skills-grid">
+          {% for grp in resume.skills %}
+            <div class="skill-group">
+              <div class="skill-category">{{ grp.category }}</div>
+              <div class="skill-items">{{ grp.items | join(", ") }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Experiência</h2>
+        <div class="experiences-list">
+          {% for exp in resume.experiences %}
+            <article class="exp-card">
+              <div class="exp-header">
+                <div class="exp-role">{{ exp.role }}</div>
+                <div class="exp-context">{{ exp.context }}</div>
+              </div>
+              <ul class="exp-bullets">
+                {% for bullet in exp.bullets %}
+                  <li>{{ bullet }}</li>
+                {% endfor %}
+              </ul>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <div class="bottom-safe-zone">
+        <section class="section">
+          <h2 class="section-title">Formação</h2>
+          <p class="edu-text">{{ resume.education }}</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Idiomas</h2>
+          <ul class="lang-list">
+            {% for lang in resume.languages %}
+              <li>{{ lang }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

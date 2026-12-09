@@ -1,0 +1,26 @@
+name: Daily CurriculumDriven Trigger (08:00 BRT)
+
+on:
+  schedule:
+    # 08:00 America/Sao_Paulo (UTC-3) == 11:00 UTC
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger-render-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render pipeline endpoint (wakes Render Free if asleep)
+        env:
+          RENDER_PIPELINE_URL: ${{ secrets.RENDER_PIPELINE_URL }}
+          PIPELINE_TRIGGER_TOKEN: ${{ secrets.PIPELINE_TRIGGER_TOKEN }}
+        run: |
+          if [ -z "$RENDER_PIPELINE_URL" ]; then
+            echo "RENDER_PIPELINE_URL secret is not set; skipping trigger."
+            exit 0
+          fi
+          curl --fail --show-error --silent \
+            --max-time 300 \
+            -X POST \
+            -H "Authorization: Bearer ${PIPELINE_TRIGGER_TOKEN}" \
+            "${RENDER_PIPELINE_URL%/}/pipeline/run"
