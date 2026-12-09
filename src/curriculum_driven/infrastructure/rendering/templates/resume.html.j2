@@ -205,9 +205,10 @@
 
     .exp-header {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: baseline;
-      gap: 3mm;
+      flex-wrap: wrap;
+      gap: 2.2mm;
     }
 
     .exp-role {
@@ -221,6 +222,12 @@
       font-style: italic;
       color: #5b5349;
       white-space: nowrap;
+    }
+
+    .exp-context::before {
+      content: "· ";
+      font-style: normal;
+      color: #9a8d7e;
     }
 
     .exp-bullets {

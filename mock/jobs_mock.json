@@ -1,0 +1,62 @@
+[
+  {
+    "source_job_id": "mock-fullstack-001",
+    "source_query": "Desenvolvedor Full Stack Junior",
+    "title": "Desenvolvedor Full Stack Júnior (React, TypeScript & Python)",
+    "company_name": "Nova Produto Digital",
+    "location": "Curitiba, PR (Remoto)",
+    "description": "Buscamos pessoa desenvolvedora Full Stack Júnior com experiência em React, TypeScript, Next.js, Tailwind CSS e UI/UX para construir interfaces web responsivas, componentização e integração com APIs REST em Python, FastAPI e PostgreSQL.",
+    "apply_links": ["https://jobs.novaproduto.example.com/vagas/fullstack-jr?utm_source=google_jobs"],
+    "extensions": ["Remoto", "Tempo integral"]
+  },
+  {
+    "source_job_id": "mock-fullstack-dup",
+    "source_query": "Desenvolvedor Full Stack Junior",
+    "title": "Desenvolvedor Full Stack Júnior (React, TypeScript & Python)",
+    "company_name": "Nova Produto Digital",
+    "location": "Curitiba, PR (Remoto)",
+    "description": "Vaga duplicada com parametro de rastreamento diferente.",
+    "apply_links": ["https://www.jobs.novaproduto.example.com/vagas/fullstack-jr/?ref=serpapi"],
+    "extensions": ["Remoto"]
+  },
+  {
+    "source_job_id": "mock-backend-002",
+    "source_query": "Python Backend FastAPI",
+    "title": "Desenvolvedor Python Backend Pleno",
+    "company_name": "Core Sistemas",
+    "location": "Remoto - Brasil",
+    "description": "Atuação no desenvolvimento de serviços backend em Python e FastAPI, modelagem relacional com PostgreSQL e SQLAlchemy, validação de dados com Pydantic, cache com Redis, testes com Pytest e containers Docker.",
+    "apply_links": ["https://coresistemas.example.com/careers/python-backend-pleno"],
+    "extensions": ["Remoto"]
+  },
+  {
+    "source_job_id": "mock-ai-003",
+    "source_query": "AI Engineer LLM Python",
+    "title": "AI Engineer Júnior — LLM & AI Workflows",
+    "company_name": "Sintese AI",
+    "location": "Remoto",
+    "description": "Desenvolvimento de aplicações com integração de APIs de modelos de linguagem (LLM APIs), construção de agentes de IA, workflows inteligentes e orquestração de serviços em Python, FastAPI e PostgreSQL.",
+    "apply_links": ["https://sinteseai.example.com/jobs/ai-engineer-jr"],
+    "extensions": ["Remoto"]
+  },
+  {
+    "source_job_id": "mock-auto-004",
+    "source_query": "Automation Engineer Python",
+    "title": "Engenheiro de Automação Python Júnior",
+    "company_name": "Fluxo Ops",
+    "location": "Curitiba, PR",
+    "description": "Construção de automações de processos, workflow automation, orquestração de APIs, integração entre sistemas, web scraping, ETL/ELT, processamento automatizado de dados com Python, Pandas e Docker.",
+    "apply_links": ["https://fluxoops.example.com/vagas/automation-python"],
+    "extensions": ["Presencial"]
+  },
+  {
+    "source_job_id": "mock-blocked-senior",
+    "source_query": "Python Backend FastAPI",
+    "title": "Desenvolvedor Python Sênior",
+    "company_name": "Enterprise Corp",
+    "location": "Remoto",
+    "description": "Vaga sênior para Python, FastAPI, PostgreSQL, Docker. Mínimo 6 anos de experiência.",
+    "apply_links": ["https://enterprise.example.com/jobs/python-senior"],
+    "extensions": ["Remoto"]
+  }
+]

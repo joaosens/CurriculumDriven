@@ -1,0 +1,110 @@
+{
+  "family": "PYTHON_BACKEND",
+  "name": "JOÃO EDUARDO SANTOS SENS",
+  "kicker": "FullStack Development | Product Engineer | AI Engineer",
+  "headline": "Desenvolvedor Python Backend | FastAPI, PostgreSQL & Redis",
+  "location": "Curitiba, Paraná, Brasil",
+  "email": "joaoeduardo.analytics@gmail.com",
+  "phone": "+55 (42) 99856-4197",
+  "github_url": "https://github.com/joaosens",
+  "linkedin_url": "https://linkedin.com/in/joao-eduardo-sens/",
+  "contacts_text": "Curitiba, Paraná, Brasil | joaoeduardo.analytics@gmail.com | +55 (42) 99856-4197 | github.com/joaosens | linkedin.com/in/joao-eduardo-sens",
+  "summary": "Desenvolvedor de Software com 2 anos de experiência prática em desenvolvimento independente de aplicações e sistemas, com foco em Python Backend. Experiência na construção de APIs REST, modelagem relacional e persistência de dados com FastAPI, PostgreSQL, SQLAlchemy, Pydantic e Redis, aplicando arquitetura modular, validação de dados e separação de responsabilidades. Possui ainda base em Docker, Pytest, automação de processos e soluções orientadas a produto.",
+  "skills": [
+    {
+      "category": "Python & Backend",
+      "items": [
+        "Python (principal linguagem)",
+        "FastAPI",
+        "REST APIs",
+        "SQLAlchemy",
+        "Pydantic",
+        "Arquitetura Modular",
+        "Validação de Dados",
+        "Autenticação",
+        "Regras de Negócio"
+      ]
+    },
+    {
+      "category": "Bancos de Dados & Persistência",
+      "items": [
+        "PostgreSQL",
+        "SQL",
+        "Redis",
+        "Modelagem Relacional",
+        "Persistência de Dados",
+        "Integração com Bancos de Dados"
+      ]
+    },
+    {
+      "category": "Infraestrutura & Qualidade",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Pytest",
+        "Linux",
+        "Git",
+        "Caddy"
+      ]
+    },
+    {
+      "category": "Engenharia de Dados & Automação",
+      "items": [
+        "ETL/ELT",
+        "Web Scraping",
+        "Pandas",
+        "NumPy",
+        "Processamento",
+        "Automação de Processos",
+        "Orquestração de APIs"
+      ]
+    },
+    {
+      "category": "Engenharia de IA",
+      "items": [
+        "Integração de APIs LLM",
+        "Agentes de IA",
+        "AI Workflows",
+        "AI-Assisted Development"
+      ]
+    },
+    {
+      "category": "Frontend Complementar",
+      "items": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Next.js",
+        "Vite",
+        "Tailwind CSS"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "role": "Desenvolvedor Independente de Software & Sistemas",
+      "context": "Desenvolvimento independente · 2 anos",
+      "bullets": [
+        "Desenvolvimento de serviços backend e aplicações utilizando Python, FastAPI e APIs REST.",
+        "Estruturação de aplicações com arquitetura modular, separação de responsabilidades e validação de dados com Pydantic.",
+        "Integração com PostgreSQL, SQLAlchemy e Redis para persistência, modelagem relacional e gerenciamento de dados.",
+        "Implementação de automações, pipelines de processamento e integração entre serviços externos.",
+        "Integração de modelos de linguagem e APIs de inteligência artificial em aplicações e workflows.",
+        "Utilização de ferramentas de IA para acelerar etapas de implementação, análise e refatoração de código."
+      ]
+    },
+    {
+      "role": "Sens Labs — Founder & Builder",
+      "context": "Venture Studio de Software",
+      "bullets": [
+        "Concepção e desenvolvimento de produtos digitais e soluções de software.",
+        "Atuação na integração entre engenharia backend, automação e estratégia de produto."
+      ]
+    }
+  ],
+  "education": "Centro Universitário Internacional — UNINTER — Tecnologia em Análise e Desenvolvimento de Sistemas (ADS) — Curso interrompido.",
+  "languages": [
+    "Português — Nativo.",
+    "Inglês — Proficiência profissional."
+  ]
+}

@@ -83,6 +83,10 @@ def test_deterministic_family_classification(
         ("Engenheiro de Software Sr.", "Python, React, TypeScript, FastAPI, PostgreSQL."),
         ("Tech Lead Python", "Liderança técnica em Python, FastAPI e PostgreSQL."),
         ("Desenvolvedor Full Stack", "Requisitos: mínimo 5 anos de experiência com React e Python."),
+        (
+            "Desenvolvedor Python - Trabalho Remoto",
+            "Ser um Desenvolvedor Python Sênior em nossa equipe de desenvolvimento.",
+        ),
     ],
 )
 def test_blocked_seniorities_are_completely_disqualified(title: str, desc: str) -> None:

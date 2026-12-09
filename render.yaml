@@ -12,7 +12,9 @@ services:
         sync: false
       - key: DATABASE_URL_UNPOOLED
         sync: false
-      - key: SERPAPI_API_KEY
+      - key: SEARCH_PROVIDER
+        value: serper
+      - key: SERPER_API_KEY
         sync: false
       - key: GEMINI_API_KEY
         sync: false

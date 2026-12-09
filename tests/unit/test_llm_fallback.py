@@ -10,7 +10,19 @@ from curriculum_driven.domain.canonical_resume import load_all_canonical_resumes
 from curriculum_driven.domain.deduplication import normalize_job
 from curriculum_driven.domain.enums import ResumeFamily
 from curriculum_driven.domain.models import RawJobPosting, TailoredResumeLLMOutput
-from curriculum_driven.infrastructure.external.llm_client import GeminiWithGroqFallbackLLMClient
+from curriculum_driven.infrastructure.external.llm_client import (
+    GeminiWithGroqFallbackLLMClient,
+    _make_gemini_json_schema,
+    _make_strict_json_schema,
+)
+
+
+def test_schema_helpers_for_gemini_and_groq() -> None:
+    raw = TailoredResumeLLMOutput.model_json_schema()
+    gemini_schema = _make_gemini_json_schema(raw)
+    groq_schema = _make_strict_json_schema(raw)
+    assert "additionalProperties" not in str(gemini_schema)
+    assert groq_schema.get("additionalProperties") is False
 
 
 def test_llm_output_rejects_extra_fields() -> None:

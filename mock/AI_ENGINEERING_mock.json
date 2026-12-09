@@ -1,0 +1,97 @@
+{
+  "family": "AI_ENGINEERING",
+  "name": "JOÃO EDUARDO SANTOS SENS",
+  "kicker": "FullStack Development | Product Engineer | AI Engineer",
+  "headline": "AI Engineer | LLM APIs, AI Workflows & Agentes | Python & FastAPI",
+  "location": "Curitiba, Paraná, Brasil",
+  "email": "joaoeduardo.analytics@gmail.com",
+  "phone": "+55 (42) 99856-4197",
+  "github_url": "https://github.com/joaosens",
+  "linkedin_url": "https://linkedin.com/in/joao-eduardo-sens/",
+  "contacts_text": "Curitiba, Paraná, Brasil | joaoeduardo.analytics@gmail.com | +55 (42) 99856-4197 | github.com/joaosens | linkedin.com/in/joao-eduardo-sens",
+  "summary": "Desenvolvedor de Software com 2 anos de experiência prática em desenvolvimento independente de aplicações e produtos digitais com foco em IA e automação. Experiência na integração de APIs de LLMs, construção de agentes de IA, workflows inteligentes e orquestração de serviços com Python, FastAPI e PostgreSQL. Combina engenharia backend, visão de produto e uso estratégico de ferramentas de IA para incorporar inteligência artificial a sistemas.",
+  "skills": [
+    {
+      "category": "AI Engineering & LLM Integration",
+      "items": [
+        "LLM APIs",
+        "Integração de Modelos de Linguagem",
+        "AI Workflows",
+        "Agentes de IA",
+        "Orquestração de APIs",
+        "Automação Inteligente",
+        "AI-Assisted Development"
+      ]
+    },
+    {
+      "category": "Python & Backend Engineering",
+      "items": [
+        "Python (principal linguagem)",
+        "FastAPI",
+        "REST APIs",
+        "Pydantic",
+        "SQLAlchemy",
+        "Arquitetura Modular",
+        "Integração de Serviços"
+      ]
+    },
+    {
+      "category": "Data & Persistence",
+      "items": [
+        "PostgreSQL",
+        "Redis",
+        "SQL",
+        "ETL/ELT",
+        "Pandas",
+        "Processamento de Dados"
+      ]
+    },
+    {
+      "category": "Infrastructure & Quality",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Linux",
+        "Git",
+        "Pytest"
+      ]
+    },
+    {
+      "category": "Application Development",
+      "items": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "JavaScript",
+        "Desenvolvimento de Aplicações Web"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "role": "Desenvolvedor Independente de Software & Soluções com IA",
+      "context": "Desenvolvimento independente · 2 anos",
+      "bullets": [
+        "Integração de APIs de modelos de linguagem em sistemas e fluxos de trabalho automatizados.",
+        "Construção de workflows inteligentes e orquestração entre APIs e serviços externos.",
+        "Desenvolvimento de serviços backend em Python e FastAPI para suportar aplicações integradas a IA.",
+        "Desenvolvimento de aplicações e produtos digitais com integração de inteligência artificial.",
+        "Estruturação de aplicações com persistência de dados e integração entre componentes de frontend e backend.",
+        "Utilização estratégica de ferramentas de IA no ciclo de desenvolvimento, incluindo implementação, análise e refatoração de software."
+      ]
+    },
+    {
+      "role": "Sens Labs — Founder & Builder",
+      "context": "Venture Studio de Software",
+      "bullets": [
+        "Exploração de aplicações de inteligência artificial, automação e engenharia de produto.",
+        "Concepção e desenvolvimento de produtos digitais e soluções de software."
+      ]
+    }
+  ],
+  "education": "Centro Universitário Internacional — UNINTER — Tecnologia em Análise e Desenvolvimento de Sistemas (ADS) — Curso interrompido.",
+  "languages": [
+    "Português — Nativo.",
+    "Inglês — Proficiência profissional."
+  ]
+}

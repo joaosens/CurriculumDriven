@@ -27,6 +27,19 @@ class LLMProviderError(RuntimeError):
     """Raised when an LLM provider fails to produce a valid structured output."""
 
 
+def _make_gemini_json_schema(schema: dict[str, Any]) -> Any:
+    """Strip additionalProperties which Gemini response_schema/response_json_schema rejects."""
+    if isinstance(schema, dict):
+        return {
+            k: _make_gemini_json_schema(v)
+            for k, v in schema.items()
+            if k != "additionalProperties"
+        }
+    if isinstance(schema, list):
+        return [_make_gemini_json_schema(item) for item in schema]
+    return schema
+
+
 def _make_strict_json_schema(schema: dict[str, Any]) -> dict[str, Any]:
     """Recursively enforce additionalProperties=false and full required arrays for Groq strict mode."""
     strict = copy.deepcopy(schema)
@@ -146,6 +159,7 @@ class GeminiWithGroqFallbackLLMClient:
         if self._gemini_client is None:
             raise LLMProviderError("GEMINI_API_KEY is not configured")
 
+        gemini_schema = _make_gemini_json_schema(TailoredResumeLLMOutput.model_json_schema())
         response = self._gemini_client.models.generate_content(
             model=self._settings.gemini_model,
             contents=user_prompt,
@@ -153,13 +167,9 @@ class GeminiWithGroqFallbackLLMClient:
                 system_instruction=system_prompt,
                 temperature=self._settings.llm_temperature,
                 response_mime_type="application/json",
-                response_schema=TailoredResumeLLMOutput,
+                response_json_schema=gemini_schema,
             ),
         )
-        if getattr(response, "parsed", None) is not None:
-            if isinstance(response.parsed, TailoredResumeLLMOutput):
-                return response.parsed
-            return TailoredResumeLLMOutput.model_validate(response.parsed)
         if not response.text:
             raise LLMProviderError("Gemini returned empty response text")
         return TailoredResumeLLMOutput.model_validate_json(response.text)

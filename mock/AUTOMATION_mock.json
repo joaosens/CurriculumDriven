@@ -1,0 +1,98 @@
+{
+  "family": "AUTOMATION",
+  "name": "JOÃO EDUARDO SANTOS SENS",
+  "kicker": "FullStack Development | Product Engineer | AI Engineer",
+  "headline": "Desenvolvedor Python | Automação de Processos, APIs e ETL/ELT",
+  "location": "Curitiba, Paraná, Brasil",
+  "email": "joaoeduardo.analytics@gmail.com",
+  "phone": "+55 (42) 99856-4197",
+  "github_url": "https://github.com/joaosens",
+  "linkedin_url": "https://linkedin.com/in/joao-eduardo-sens/",
+  "contacts_text": "Curitiba, Paraná, Brasil | joaoeduardo.analytics@gmail.com | +55 (42) 99856-4197 | github.com/joaosens | linkedin.com/in/joao-eduardo-sens",
+  "summary": "Desenvolvedor de Software com 2 anos de experiência prática em desenvolvimento independente de sistemas e automações. Foco em Python, automação de processos, workflow automation, orquestração de APIs e integração entre sistemas. Experiência na construção de workflows automatizados, coleta e processamento de dados (ETL/ELT) e serviços backend com Docker. Combina engenharia de dados, backend e IA para construir soluções que reduzem trabalho manual e conectam sistemas de forma eficiente.",
+  "skills": [
+    {
+      "category": "Automation Engineering",
+      "items": [
+        "Python",
+        "Automação de Processos",
+        "Workflow Automation",
+        "API Orchestration",
+        "Integração entre Sistemas",
+        "Web Scraping",
+        "Processamento Automatizado"
+      ]
+    },
+    {
+      "category": "Data Processing",
+      "items": [
+        "ETL/ELT",
+        "Pandas",
+        "NumPy",
+        "SQL",
+        "PostgreSQL",
+        "Redis",
+        "Validação de Dados"
+      ]
+    },
+    {
+      "category": "Backend & API Integration",
+      "items": [
+        "FastAPI",
+        "REST APIs",
+        "Pydantic",
+        "SQLAlchemy",
+        "Autenticação",
+        "Integração de Serviços Externos"
+      ]
+    },
+    {
+      "category": "Infrastructure & Development",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Linux",
+        "Git",
+        "Pytest",
+        "Caddy"
+      ]
+    },
+    {
+      "category": "AI & Intelligent Automation",
+      "items": [
+        "LLM APIs",
+        "Agentes de IA",
+        "AI Workflows",
+        "Integração de Modelos de Linguagem",
+        "AI-Assisted Development"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "role": "Desenvolvedor Independente de Software & Automação",
+      "context": "Desenvolvimento independente · 2 anos",
+      "bullets": [
+        "Desenvolvimento de automações e sistemas utilizando Python para integração de serviços e execução de processos.",
+        "Construção de workflows automatizados que conectam APIs, serviços externos e componentes de aplicações.",
+        "Implementação de rotinas de coleta, transformação e processamento automatizado de dados.",
+        "Criação de serviços backend e APIs REST para suportar processos automatizados e orquestração de serviços.",
+        "Desenvolvimento de integrações com APIs de modelos de linguagem para automatizar tarefas e ampliar capacidades de sistemas.",
+        "Utilização de ferramentas de IA para acelerar implementação, análise e manutenção de software."
+      ]
+    },
+    {
+      "role": "Sens Labs — Founder & Builder",
+      "context": "Venture Studio de Software",
+      "bullets": [
+        "Aplicação de automação, integração de sistemas e inteligência artificial em iniciativas de produto.",
+        "Concepção e desenvolvimento de produtos digitais e soluções de software."
+      ]
+    }
+  ],
+  "education": "Centro Universitário Internacional — UNINTER — Tecnologia em Análise e Desenvolvimento de Sistemas (ADS) — Curso interrompido.",
+  "languages": [
+    "Português — Nativo.",
+    "Inglês — Proficiência profissional."
+  ]
+}

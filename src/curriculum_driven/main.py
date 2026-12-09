@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from curriculum_driven.api.routes import router
 from curriculum_driven.application.pipeline import CurriculumPipeline
+from curriculum_driven.application.ports import JobSearchClient
 from curriculum_driven.config import Settings, get_settings
 from curriculum_driven.infrastructure.db.session import (
     create_db_engine,
@@ -20,6 +21,7 @@ from curriculum_driven.infrastructure.db.session import (
 )
 from curriculum_driven.infrastructure.external.llm_client import GeminiWithGroqFallbackLLMClient
 from curriculum_driven.infrastructure.external.serpapi_client import SerpAPIGoogleJobsClient
+from curriculum_driven.infrastructure.external.serper_client import SerperJobsClient
 from curriculum_driven.infrastructure.logging import configure_logging, get_logger
 from curriculum_driven.infrastructure.rendering.pdf_renderer import PlaywrightPDFRenderer
 from curriculum_driven.infrastructure.scheduler import DailyPipelineScheduler
@@ -46,7 +48,11 @@ def build_container(settings: Settings | None = None) -> AppContainer:
     engine = create_db_engine(cfg.database_url)
     session_factory = create_session_factory(engine)
 
-    search_client = SerpAPIGoogleJobsClient(cfg)
+    search_client: JobSearchClient = (
+        SerperJobsClient(cfg)
+        if cfg.search_provider == "serper"
+        else SerpAPIGoogleJobsClient(cfg)
+    )
     llm_client = GeminiWithGroqFallbackLLMClient(cfg)
     pdf_renderer = PlaywrightPDFRenderer(cfg)
 

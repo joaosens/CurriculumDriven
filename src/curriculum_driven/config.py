@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -50,11 +50,19 @@ class Settings(BaseSettings):
         """Prefer direct unpooled connection string for Alembic schema migrations."""
         return self.database_url_unpooled or self.database_url
 
-    # SerpAPI
+    # Job Search (Serper.dev primary or SerpAPI)
+    search_provider: Literal["serper", "serpapi"] = "serper"
+    serper_api_key: str = ""
+    serper_site_filter: str = (
+        "(site:gupy.io OR site:linkedin.com/jobs/view OR site:boards.greenhouse.io "
+        "OR site:jobs.lever.co OR site:inhire.app OR site:solides.jobs)"
+    )
+    serper_tbs: str = "qdr:w"
     serpapi_api_key: str = ""
     serpapi_queries: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [
-            "Desenvolvedor Full Stack Python React",
+            "Desenvolvedor Full Stack Junior",
+            "Desenvolvedor Python Junior",
             "Python Backend FastAPI",
             "AI Engineer LLM Python",
             "Automation Engineer Python",
@@ -65,6 +73,11 @@ class Settings(BaseSettings):
     serpapi_hl: str = "pt"
     serpapi_max_results_per_query: int = Field(default=15, ge=1, le=50)
     serpapi_timeout_seconds: int = Field(default=30, ge=5, le=120)
+
+    @property
+    def effective_serper_api_key(self) -> str:
+        """Accept SERPER_API_KEY or fallback to SERPAPI_API_KEY when migrating keys."""
+        return self.serper_api_key or self.serpapi_api_key
 
     # LLM (Gemini primary + Groq fallback)
     gemini_api_key: str = ""
