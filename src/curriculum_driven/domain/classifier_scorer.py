@@ -60,26 +60,89 @@ _TITLE_BOOST_TERMS: dict[ResumeFamily, tuple[str, ...]] = {
 }
 
 
+_BLOCKED_INTERN_TITLE_TERMS: tuple[str, ...] = (
+    "estagio",
+    "estagiario",
+    "estagiaria",
+    "intern",
+    "internship",
+    "trainee",
+    "jovem aprendiz",
+    "aprendiz",
+)
+_BLOCKED_INTERN_DESC_TERMS: tuple[str, ...] = (
+    "vaga de estagio",
+    "programa de estagio",
+    "programa trainee",
+    "programa de trainee",
+    "vaga trainee",
+)
+_BLOCKED_SENIOR_TITLE_TERMS: tuple[str, ...] = (
+    "senior",
+    "sr",
+    "staff",
+    "principal",
+    "architect",
+    "arquiteto",
+    "tech lead",
+    "team lead",
+    "lead engineer",
+    "lead developer",
+    "head",
+    "diretor",
+    "director",
+    "especialista",
+    "coordenador",
+    "gerente",
+    "cto",
+)
+_BLOCKED_SENIOR_DESC_TERMS: tuple[str, ...] = (
+    "nivel senior",
+    "vaga senior",
+    "perfil senior",
+    "senior level",
+    "5 anos",
+    "6 anos",
+    "7 anos",
+    "8 anos",
+    "10 anos",
+    "5 years",
+    "6 years",
+    "7 years",
+    "8 years",
+    "10 years",
+    "minimo 5 anos",
+    "at least 5 years",
+)
+
+
 def _contains_term(corpus: str, term: str) -> bool:
     return bool(re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", corpus))
 
 
-def _score_seniority(title_norm: str, desc_norm: str) -> tuple[float, str]:
-    """Candidate has 2 years practical experience; score alignment deterministically."""
+def _score_seniority(title_norm: str, desc_norm: str) -> tuple[float, str, bool, str | None]:
+    """Restrict estagio/trainee/senior completely; prioritize junior and keep pleno relevant."""
     blob = f"{title_norm} {desc_norm}"
-    if any(tok in title_norm for tok in ("staff", "principal", "architect", "tech lead", "head", "diretor")):
-        return 25.0, "executive_or_staff"
-    if any(tok in title_norm for tok in ("senior", "sr ", "sr.", "especialista")):
-        return 45.0, "senior"
-    if any(tok in blob for tok in ("5 anos", "6 anos", "7 anos", "8 anos", "5 years", "6 years")):
-        return 45.0, "senior_years_required"
-    if any(tok in title_norm for tok in ("junior", "jr ", "jr.", "pleno", "mid", "desenvolvedor", "engineer", "developer")):
-        if any(tok in blob for tok in ("junior", "jr", "1 ano", "2 anos", "1 year", "2 years", "pleno")):
-            return 100.0, "junior_pleno_match"
-        return 85.0, "aligned_role"
-    if any(tok in title_norm for tok in ("estagio", "intern", "trainee")):
-        return 65.0, "entry_intern"
-    return 75.0, "unspecified"
+
+    if any(_contains_term(title_norm, tok) for tok in _BLOCKED_INTERN_TITLE_TERMS) or any(
+        _contains_term(desc_norm, tok) for tok in _BLOCKED_INTERN_DESC_TERMS
+    ):
+        return 0.0, "blocked_intern_trainee", False, "Senioridade bloqueada: estágio/trainee"
+
+    if any(_contains_term(title_norm, tok) for tok in _BLOCKED_SENIOR_TITLE_TERMS) or any(
+        _contains_term(desc_norm, tok) for tok in _BLOCKED_SENIOR_DESC_TERMS
+    ):
+        return 0.0, "blocked_senior", False, "Senioridade bloqueada: sênior/liderança"
+
+    if any(_contains_term(title_norm, tok) for tok in ("junior", "jr", "entry level")) or any(
+        _contains_term(blob, tok) for tok in ("junior", "jr", "1 ano", "2 anos", "1 year", "2 years")
+    ):
+        return 100.0, "junior_priority", True, None
+
+    if any(_contains_term(blob, tok) for tok in ("pleno", "mid", "mid level", "middle")):
+        return 80.0, "pleno_relevant", True, None
+
+    return 70.0, "unspecified", True, None
 
 
 def _score_modality_location(
@@ -125,7 +188,9 @@ def assess_job(
     desc_norm = job.description_normalized
     combined = f"{title_norm} {desc_norm}"
 
-    seniority_score, seniority_signal = _score_seniority(title_norm, desc_norm)
+    seniority_score, seniority_signal, is_eligible, disqualification_reason = _score_seniority(
+        title_norm, desc_norm
+    )
     modality_score = _score_modality_location(
         job.modality, job.location, settings.candidate_preferred_locations
     )
@@ -161,9 +226,13 @@ def assess_job(
             + modality_score * settings.weight_modality_location
             + language_score * settings.weight_language
         )
+        if not is_eligible:
+            total = 0.0
 
         notes: list[str] = []
-        if family in canonical_resumes and matched_tech:
+        if not is_eligible and disqualification_reason:
+            notes.append(disqualification_reason)
+        elif family in canonical_resumes and matched_tech:
             notes.append(f"Matched {len(matched_tech)} tech signals for {family.value}")
 
         details[family.value] = FamilyScoreDetail(
@@ -195,4 +264,6 @@ def assess_job(
         language_score=best_detail.language_score,
         all_family_scores=details,
         weights_snapshot=weights,
+        is_eligible=is_eligible,
+        disqualification_reason=disqualification_reason,
     )

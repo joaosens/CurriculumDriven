@@ -19,10 +19,13 @@ def test_neon_postgres_url_normalized_to_psycopg() -> None:
         database_url="postgres://user:pass@ep-cool.us-east-2.aws.neon.tech/neondb?sslmode=require"
     )
     cfg2 = Settings(
-        database_url="postgresql://user:pass@ep-cool.us-east-2.aws.neon.tech/neondb?sslmode=require"
+        database_url="postgresql://user:pass@ep-cool-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require",
+        database_url_unpooled="postgresql://user:pass@ep-cool.us-east-2.aws.neon.tech/neondb?sslmode=require",
     )
     assert cfg1.database_url.startswith("postgresql+psycopg://")
     assert cfg2.database_url.startswith("postgresql+psycopg://")
+    assert cfg2.database_url_unpooled.startswith("postgresql+psycopg://")
+    assert "-pooler" not in cfg2.effective_migration_url
 
 
 def test_pipeline_trigger_requires_bearer_token_when_configured(tmp_path: Path) -> None:

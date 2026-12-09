@@ -1,4 +1,9 @@
 {
+  "name": "curriculum-driven",
+  "private": true,
+  "scripts": {
+    "build": "python -m compileall -q src tests"
+  },
   "dependencies": {
     "@neon/config": "^1.14.18",
     "@neon/env": "^2.1.21"

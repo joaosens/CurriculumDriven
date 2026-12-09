@@ -19,11 +19,11 @@ target_metadata = Base.metadata
 
 
 def get_url() -> str:
-    """Resolve database URL from Alembic config or application settings."""
+    """Resolve database URL from Alembic config or direct unpooled Neon settings."""
     configured = config.get_main_option("sqlalchemy.url")
     if configured:
         return configured
-    return get_settings().database_url
+    return get_settings().effective_migration_url
 
 
 def run_migrations_offline() -> None:

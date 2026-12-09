@@ -147,7 +147,7 @@ class CurriculumPipeline:
                     },
                 )
 
-                if assessment.total_score < self._settings.min_compatibility_score:
+                if not assessment.is_eligible or assessment.total_score < self._settings.min_compatibility_score:
                     jobs_rejected_low_score += 1
                     job_orm.status = JobStatus.REJECTED_LOW_SCORE.value
                     repo.record_event(
@@ -158,6 +158,8 @@ class CurriculumPipeline:
                         details={
                             "score": assessment.total_score,
                             "threshold": self._settings.min_compatibility_score,
+                            "is_eligible": assessment.is_eligible,
+                            "disqualification_reason": assessment.disqualification_reason,
                         },
                     )
                     continue

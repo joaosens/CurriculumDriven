@@ -27,20 +27,28 @@ class Settings(BaseSettings):
     api_port: int = 8000
     pipeline_trigger_token: str = ""
 
-    # Database (supports Neon postgres:// / postgresql:// URLs with sslmode=require)
+    # Database (supports Neon pooled DATABASE_URL + direct DATABASE_URL_UNPOOLED)
     database_url: str = Field(
         default="postgresql+psycopg://curriculum:change_me_postgres_password@localhost:5432/curriculum_driven"
     )
+    database_url_unpooled: str = ""
 
-    @field_validator("database_url", mode="before")
+    @field_validator("database_url", "database_url_unpooled", mode="before")
     @classmethod
     def _normalize_database_url(cls, value: object) -> str:
         url = str(value).strip()
+        if not url:
+            return ""
         if url.startswith("postgres://"):
             return "postgresql+psycopg://" + url[len("postgres://") :]
         if url.startswith("postgresql://"):
             return "postgresql+psycopg://" + url[len("postgresql://") :]
         return url
+
+    @property
+    def effective_migration_url(self) -> str:
+        """Prefer direct unpooled connection string for Alembic schema migrations."""
+        return self.database_url_unpooled or self.database_url
 
     # SerpAPI
     serpapi_api_key: str = ""

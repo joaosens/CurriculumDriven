@@ -71,3 +71,79 @@ def test_deterministic_family_classification(
     assessment = assess_job(job, canonical, cfg)
     assert assessment.selected_family == expected_family
     assert assessment.total_score >= 50.0
+
+
+@pytest.mark.parametrize(
+    ("title", "desc"),
+    [
+        ("Estágio em Desenvolvimento Python", "Python, FastAPI, PostgreSQL, Docker, SQLAlchemy."),
+        ("Software Engineer Intern", "Python, React, TypeScript, FastAPI, PostgreSQL."),
+        ("Programa Trainee Tech", "Desenvolvimento Full Stack com React, TypeScript e Python."),
+        ("Desenvolvedor Python Sênior", "Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, Docker."),
+        ("Engenheiro de Software Sr.", "Python, React, TypeScript, FastAPI, PostgreSQL."),
+        ("Tech Lead Python", "Liderança técnica em Python, FastAPI e PostgreSQL."),
+        ("Desenvolvedor Full Stack", "Requisitos: mínimo 5 anos de experiência com React e Python."),
+    ],
+)
+def test_blocked_seniorities_are_completely_disqualified(title: str, desc: str) -> None:
+    cfg = _settings()
+    canonical = load_all_canonical_resumes(cfg.assets_category_dir)
+    job = normalize_job(
+        RawJobPosting(
+            title=title,
+            company_name="Tech Studio",
+            location="Remoto",
+            description=desc,
+        )
+    )
+    assessment = assess_job(job, canonical, cfg)
+    assert assessment.is_eligible is False
+    assert assessment.total_score == 0.0
+    assert assessment.seniority_score == 0.0
+    assert assessment.disqualification_reason is not None
+
+
+def test_junior_prioritized_and_pleno_relevant() -> None:
+    cfg = _settings()
+    canonical = load_all_canonical_resumes(cfg.assets_category_dir)
+    base_desc = (
+        "Vaga remota Python Backend com FastAPI, SQLAlchemy, Pydantic, PostgreSQL, Redis, "
+        "REST API e persistência de dados."
+    )
+    jr_job = normalize_job(
+        RawJobPosting(
+            title="Desenvolvedor Python Backend Júnior",
+            company_name="Tech Studio",
+            location="Remoto",
+            description=base_desc,
+        )
+    )
+    pleno_job = normalize_job(
+        RawJobPosting(
+            title="Desenvolvedor Python Backend Pleno",
+            company_name="Tech Studio",
+            location="Remoto",
+            description=base_desc,
+        )
+    )
+    unspec_job = normalize_job(
+        RawJobPosting(
+            title="Desenvolvedor Python Backend",
+            company_name="Tech Studio",
+            location="Remoto",
+            description=base_desc,
+        )
+    )
+
+    jr_res = assess_job(jr_job, canonical, cfg)
+    pleno_res = assess_job(pleno_job, canonical, cfg)
+    unspec_res = assess_job(unspec_job, canonical, cfg)
+
+    assert jr_res.is_eligible is True
+    assert pleno_res.is_eligible is True
+    assert unspec_res.is_eligible is True
+    assert jr_res.seniority_score == 100.0
+    assert pleno_res.seniority_score == 80.0
+    assert unspec_res.seniority_score == 70.0
+    assert jr_res.total_score > pleno_res.total_score > unspec_res.total_score
+    assert pleno_res.total_score >= 70.0

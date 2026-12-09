@@ -117,6 +117,20 @@ def _sample_jobs() -> list[RawJobPosting]:
             description="Presencial em Manaus. Mainframe COBOL JCL 15 anos de experiência.",
             apply_links=["https://legacy.example.com/jobs/999"],
         ),
+        RawJobPosting(
+            title="Desenvolvedor Python Sênior",
+            company_name="Senior Only Corp",
+            location="Remoto",
+            description="Vaga Python FastAPI PostgreSQL SQLAlchemy Redis Docker.",
+            apply_links=["https://senior.example.com/jobs/888"],
+        ),
+        RawJobPosting(
+            title="Estágio Desenvolvimento Full Stack",
+            company_name="Intern Corp",
+            location="Remoto",
+            description="Estágio em React TypeScript Python FastAPI.",
+            apply_links=["https://intern.example.com/jobs/777"],
+        ),
     ]
 
 
@@ -145,10 +159,10 @@ def test_pipeline_deduplication_and_idempotency(tmp_path: Path) -> None:
 
     # First run
     run1 = pipeline.run(trigger_type="test")
-    assert run1.jobs_fetched == 4
-    assert run1.jobs_new == 3
+    assert run1.jobs_fetched == 6
+    assert run1.jobs_new == 5
     assert run1.jobs_deduplicated == 1
-    assert run1.jobs_rejected_low_score == 1
+    assert run1.jobs_rejected_low_score == 3
     assert run1.resumes_generated == 2
     assert llm.calls == 2
     assert len(pdf.rendered_paths) == 2
@@ -156,13 +170,13 @@ def test_pipeline_deduplication_and_idempotency(tmp_path: Path) -> None:
     # Second run with identical jobs: MUST NOT call LLM or render PDFs again
     run2 = pipeline.run(trigger_type="test")
     assert run2.jobs_new == 0
-    assert run2.jobs_deduplicated == 4
+    assert run2.jobs_deduplicated == 6
     assert run2.resumes_generated == 0
     assert llm.calls == 2
     assert len(pdf.rendered_paths) == 2
 
     with session_factory() as session:
-        assert session.query(JobORM).count() == 3
+        assert session.query(JobORM).count() == 5
         assert session.query(GeneratedResumeORM).count() == 2
 
     # Verify FastAPI review endpoints

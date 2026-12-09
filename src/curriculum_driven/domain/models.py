@@ -88,6 +88,8 @@ class JobAssessment(BaseModel):
     language_score: float = Field(ge=0.0, le=100.0)
     all_family_scores: dict[str, FamilyScoreDetail]
     weights_snapshot: dict[str, float]
+    is_eligible: bool = True
+    disqualification_reason: str | None = None
 
 
 class SkillGroup(BaseModel):
